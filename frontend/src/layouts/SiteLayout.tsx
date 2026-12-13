@@ -1,0 +1,11 @@
+import { useState } from 'react'
+import { ArrowUpRight, CalendarDays, Compass, LogOut, Menu, Ticket, X } from 'lucide-react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
+function Navigation() {
+  const { user, logout } = useAuth(); const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+  return <header className="site-header"><div className="nav-wrap"><Link className="brand" to="/" onClick={close}><span className="brand-mark"><Ticket size={18} strokeWidth={2.4} /></span>gather<span className="brand-period">.</span></Link><button className="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button><nav className={open ? 'main-nav nav-open' : 'main-nav'}><NavLink to="/events" onClick={close}>Explore events</NavLink>{user && <NavLink to="/bookings" onClick={close}>My tickets</NavLink>}{user?.role === 'ADMIN' && <NavLink to="/admin" onClick={close}>Manage events</NavLink>}<div className="nav-actions">{user ? <><span className="nav-user">Hi, {user.fullName.split(' ')[0]}</span><button className="button button-outline button-small" onClick={() => { logout(); close() }}><LogOut size={15} /> Log out</button></> : <><Link className="nav-login" to="/login" onClick={close}>Log in</Link><Link className="button button-dark button-small" to="/register" onClick={close}>Get started <ArrowUpRight size={15} /></Link></>}</div></nav></div></header>
+}
+function Footer() { return <footer className="site-footer"><div className="footer-main"><Link className="brand brand-light" to="/"><span className="brand-mark"><Ticket size={17} /></span>gather<span className="brand-period">.</span></Link><p>More nights worth remembering.<br />Find your people. Find your thing.</p><div className="footer-links"><Link to="/events"><Compass size={15} /> Discover</Link><Link to="/bookings"><CalendarDays size={15} /> Your tickets</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Gather Events</span><span>Made for the moments that matter.</span></div></footer> }
+export default function SiteLayout() { return <><Navigation /><main className="site-main"><Outlet /></main><Footer /></> }

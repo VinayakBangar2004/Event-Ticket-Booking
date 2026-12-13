@@ -1,0 +1,6 @@
+import { useEffect, type ReactNode } from 'react'
+import { X } from 'lucide-react'
+export default function ConfirmDialog({ title, children, confirmLabel = 'Confirm', busy = false, onConfirm, onClose }: { title: string; children: ReactNode; confirmLabel?: string; busy?: boolean; onConfirm: () => void; onClose: () => void }) {
+  useEffect(() => { const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler) }, [onClose])
+  return <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}><section className="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><button className="modal-close" onClick={onClose} aria-label="Close dialog"><X /></button><span className="modal-kicker">Please confirm</span><h2 id="confirm-title">{title}</h2><p>{children}</p><div className="modal-actions"><button className="button button-quiet" onClick={onClose} disabled={busy}>Go back</button><button className="button button-danger" onClick={onConfirm} disabled={busy}>{busy ? 'Working…' : confirmLabel}</button></div></section></div>
+}
